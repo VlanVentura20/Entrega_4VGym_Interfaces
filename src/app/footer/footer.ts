@@ -6,4 +6,10 @@ import { Component } from '@angular/core';
   styleUrl: './footer.scss',
   templateUrl: './footer.html',
 })
-export class Footer {}
+export class Footer {
+  opcionSeleccionada: string = 'actividades';
+
+  seleccionarOpcion(opcion: string) {
+    this.opcionSeleccionada = opcion;
+  }
+}

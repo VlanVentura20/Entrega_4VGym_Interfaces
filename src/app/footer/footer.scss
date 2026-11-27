@@ -1,0 +1,25 @@
+@use 'variables' as *;
+
+.menu {
+    height: 62px;
+    background-color: #ffffff;
+    border-bottom: 4px solid #f5f5f5;
+}
+
+.opcion {
+    width: 50%;
+    height: 58px;
+    color: #777777;
+    font-size: 1.3rem;
+    cursor: pointer;
+    border-top: 4px solid transparent;
+}
+
+.opcion i {
+    font-size: 2rem;
+}
+
+.opcion.activa {
+    color: $color-principal;
+    border-top: 4px solid $color-principal;
+}
