@@ -1,0 +1,24 @@
+.cabecera {
+    position: relative;
+    height: 76px;
+    background-color: #d9d9d9;
+}
+
+.icono {
+    font-size: 3rem;
+    color: $color-principal;
+    transform: rotate(-45deg);
+}
+
+.titulo {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    margin: 0;
+    text-align: center;
+    font-family: monospace;
+    font-size: 2.5rem;
+    color: $color-principal;
+    letter-spacing: 2px;
+}
