@@ -1,0 +1,46 @@
+@use 'sass:color';
+@use 'variables' as *;
+
+.card-actividad {
+    min-height: 100px;
+    background-color: #dedede;
+}
+
+.usuario {
+    color: $color-principal;
+    font-size: 11px;
+
+    i {
+        color: $color-principal;
+    }
+}
+
+.tipo-actividad {
+    color: $color-principal;
+    opacity: 0.6;
+}
+
+.acciones {
+    height: 100%;
+}
+
+.btn-accion {
+    border: none;
+    background: transparent;
+    color: $color-principal;
+    cursor: pointer;
+
+    &:hover {
+        color: color.adjust($color-principal, $lightness: 10%);
+    }
+}
+
+.actividad-libre {
+    min-height: 73px;
+    background-color: #287c40;
+    color: white;
+
+    .btn-accion {
+        color: $color-principal;
+    }
+}

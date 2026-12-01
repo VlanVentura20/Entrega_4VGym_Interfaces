@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, input } from '@angular/core';
 
 @Component({
   imports: [],
@@ -6,4 +6,8 @@ import { Component } from '@angular/core';
   styleUrl: './card-actividad.scss',
   templateUrl: './card-actividad.html',
 })
-export class CardActividad {}
+export class CardActividad {
+
+  ocupada = input<boolean>(false);
+  
+}
