@@ -7,9 +7,13 @@
 }
 
 .icono {
-    font-size: 3rem;
-    color: $color-principal;
-    transform: rotate(-45deg);
+    background-color: $color-principal;
+
+    mask: url('/dumbbell.svg') center / contain no-repeat;
+    -webkit-mask: url('/dumbbell.svg') center / contain no-repeat;
+
+    width: 60px;
+    height: 60px;
 }
 
 .titulo {
