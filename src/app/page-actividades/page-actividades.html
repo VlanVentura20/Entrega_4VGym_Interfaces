@@ -1,1 +1,72 @@
-<p>page-actividades works!</p>
+<div class="container-fluid p-4">
+    <div class="row">
+
+        <!-- Calendario -->
+        <div class="col-md-3">
+            <mat-card class="calendario">
+                <mat-calendar [(selected)]="fechaSeleccionada"></mat-calendar>
+            </mat-card>
+        </div>
+
+
+        <!-- Actividades del día -->
+        <div class="col-md-9">
+
+            <!-- Fecha seleccionada -->
+            <div class="d-flex align-items-center justify-content-center gap-4 mb-3">
+
+                <button class="btn btn-link flecha" (click)="cambiarDia(-1)">
+                    <i class="fa-solid fa-angles-left"></i>
+                </button>
+
+                <h3 class="m-0 text-capitalize">
+                    {{ diaSeleccionado() }}
+                </h3>
+
+                <button class="btn btn-link flecha" (click)="cambiarDia(1)">
+                    <i class="fa-solid fa-angles-right"></i>
+                </button>
+
+            </div>
+
+            <!-- Horarios y tarjetas -->
+            <div class="d-flex flex-column">
+
+                <div class="d-flex align-items-center">
+                    <div class="horario">
+                        <span>10:00</span>
+                        <span>11:30</span>
+                    </div>
+
+                    <div class="flex-grow-1">
+                        <app-card-actividad></app-card-actividad>
+                    </div>
+                </div>
+
+                <div class="d-flex align-items-center">
+                    <div class="horario">
+                        <span>13:30</span>
+                        <span>15:00</span>
+                    </div>
+
+                    <div class="flex-grow-1">
+                        <app-card-actividad></app-card-actividad>
+                    </div>
+                </div>
+
+                <div class="d-flex align-items-center">
+                    <div class="horario">
+                        <span>17:30</span>
+                        <span>19:00</span>
+                    </div>
+
+                    <div class="flex-grow-1">
+                        <app-card-actividad></app-card-actividad>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</div>

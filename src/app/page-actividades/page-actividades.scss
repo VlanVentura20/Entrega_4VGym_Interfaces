@@ -1,0 +1,18 @@
+@use 'sass:color';
+@use 'variables' as *;
+::ng-deep .mat-calendar-body-selected {
+    background-color: $color-principal !important;
+    color: white !important;
+}
+
+::ng-deep .mat-calendar-body-today:not(.mat-calendar-body-selected) {
+    border-color: $color-principal !important;
+}
+
+.flecha {
+    color: $color-principal;
+
+    &:hover {
+        color: color.adjust($color-principal, $lightness: 10%);
+    }
+}

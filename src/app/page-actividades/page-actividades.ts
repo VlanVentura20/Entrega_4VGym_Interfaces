@@ -1,9 +1,32 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
+import { CardActividad } from '../card-actividad/card-actividad';
+import { MatCalendar } from '@angular/material/datepicker';
+import { MatCardModule } from '@angular/material/card';
 
 @Component({
-  imports: [],
-  selector: 'app-page-actividades',
-  styleUrl: './page-actividades.scss',
-  templateUrl: './page-actividades.html',
+    imports: [CardActividad, MatCalendar, MatCardModule],
+    selector: 'app-actividades',
+    templateUrl: './page-actividades.html',
+    styleUrl: './page-actividades.scss'
 })
-export class PageActividades {}
+export class PageActividades {
+
+    fechaSeleccionada = signal<Date | null>(new Date());
+
+    cambiarDia(cantidad: number) {
+        const fecha = new Date(this.fechaSeleccionada()!);
+
+        fecha.setDate(fecha.getDate() + cantidad);
+
+        this.fechaSeleccionada.set(fecha);
+    }
+
+    diaSeleccionado(): string {
+        return this.fechaSeleccionada()!.toLocaleDateString('es-ES', {
+            weekday: 'long',
+            day: 'numeric',
+            month: 'long',
+            year: 'numeric'
+        });
+    }
+}
