@@ -1,1 +1,54 @@
-<p>pop-up-nueva-actividad works!</p>
+
+<div class="modal fade" id="actividadModal" tabindex="-1" aria-labelledby="actividadModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+
+      <div class="modal-body">
+
+        <form>
+
+          <div class="mb-4">
+            <select class="form-select" name="tipoActividad">
+              <option value="" selected disabled>Tipo Actividad</option>
+              <option value="1">BodyPump</option>
+              <option value="2">Spinning</option>
+              <option value="3">Pilates</option>
+            </select>
+          </div>
+
+          <div class="mb-4">
+            <select class="form-select" name="monitor1">
+              <option value="" selected disabled>Monitor 1</option>
+              <option value="1">Monitor 1</option>
+              <option value="2">Monitor 2</option>
+            </select>
+          </div>
+
+          <div class="mb-4">
+            <select class="form-select" name="monitorN">
+              <option value="" selected disabled>Monitor N</option>
+              <option value="1">Monitor 1</option>
+              <option value="2">Monitor 2</option>
+            </select>
+          </div>
+
+          <div class="d-flex justify-content-center gap-4 mt-5">
+
+            <button type="submit" class="btn btn-danger">
+              ACEPTAR
+            </button>
+
+            <button type="button" class="btn btn-danger"
+                    data-bs-dismiss="modal">
+              CANCELAR
+            </button>
+
+          </div>
+
+        </form>
+
+      </div>
+
+    </div>
+  </div>
+</div>

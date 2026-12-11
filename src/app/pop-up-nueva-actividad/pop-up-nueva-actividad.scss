@@ -1,0 +1,36 @@
+@use 'variables' as *;
+
+.modal-content {
+  border: none;
+  border-radius: 12px;
+}
+
+.modal-body {
+  padding: 45px 35px;
+}
+
+.form-select {
+  background-color: #dedede;
+  border: none;
+  border-radius: 8px;
+  height: 40px;
+  font-size: 16px;
+  padding-left: 20px;
+}
+
+.form-select:focus {
+  box-shadow: none;
+}
+
+.btn-danger {
+  background-color: $color-principal;
+  border: none;
+  border-radius: 10px;
+  width: 115px;
+  height: 35px;
+  padding: 0;
+}
+
+.btn-danger:hover {
+  background-color: $color-principal;
+}
