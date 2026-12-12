@@ -13,29 +13,24 @@ import { MonitorModel } from '../models/MonitorsModel';
 export class PageMonitores implements OnInit {
 
   monitores = signal<MonitorModel[]>([]);
-
   busqueda = signal('');
-
-  paginaActual = signal(0);
-
-  monitoresPorPagina = 6;
+  posicion = signal(0);
 
   mostrarPopup = signal(false);
-
   monitorSeleccionado = signal<MonitorModel | null>(null);
 
   monitoresFiltrados = computed(() => {
-    return this.monitores().filter(monitor =>
-      monitor.name.toLowerCase().includes(this.busqueda().toLowerCase())
-    );
+    const texto = this.busqueda().toLowerCase().trim();
+
+    return this.monitores().filter(monitor => {
+      return monitor.name.toLowerCase().includes(texto);
+    });
   });
 
-  monitoresPaginados = computed(() => {
-    const inicio = this.paginaActual() * this.monitoresPorPagina;
-
+  monitoresVisibles = computed(() => {
     return this.monitoresFiltrados().slice(
-      inicio,
-      inicio + this.monitoresPorPagina
+      this.posicion(),
+      this.posicion() + 3
     );
   });
 
@@ -49,6 +44,7 @@ export class PageMonitores implements OnInit {
     this.monitorService.getMonitors().subscribe({
       next: (datos) => {
         this.monitores.set(datos);
+        this.posicion.set(0);
       }
     });
   }
@@ -57,22 +53,18 @@ export class PageMonitores implements OnInit {
     const texto = (event.target as HTMLInputElement).value;
 
     this.busqueda.set(texto);
-    this.paginaActual.set(0);
+    this.posicion.set(0);
   }
 
   anterior(): void {
-    if (this.paginaActual() > 0) {
-      this.paginaActual.update(pagina => pagina - 1);
+    if (this.posicion() > 0) {
+      this.posicion.update(posicion => posicion - 1);
     }
   }
 
   siguiente(): void {
-    const totalPaginas = Math.ceil(
-      this.monitoresFiltrados().length / this.monitoresPorPagina
-    );
-
-    if (this.paginaActual() < totalPaginas - 1) {
-      this.paginaActual.update(pagina => pagina + 1);
+    if (this.posicion() + 3 < this.monitoresFiltrados().length) {
+      this.posicion.update(posicion => posicion + 1);
     }
   }
 
@@ -93,12 +85,8 @@ export class PageMonitores implements OnInit {
           monitores.filter(monitor => monitor.id !== id)
         );
 
-        const totalPaginas = Math.ceil(
-          this.monitoresFiltrados().length / this.monitoresPorPagina
-        );
-
-        if (this.paginaActual() >= totalPaginas && this.paginaActual() > 0) {
-          this.paginaActual.update(pagina => pagina - 1);
+        if (this.posicion() > 0 && this.posicion() >= this.monitoresFiltrados().length) {
+          this.posicion.update(posicion => posicion - 1);
         }
       }
     });

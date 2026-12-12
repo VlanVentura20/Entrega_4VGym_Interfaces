@@ -25,55 +25,49 @@
 
     </div>
 
-    <!-- Listado de monitores -->
-    <div class="row justify-content-center align-items-center">
+    <!-- Carrusel de monitores -->
+    <div class="carrusel-monitores">
 
-        <!-- Flecha izquierda -->
-        <div class="col-auto">
-            <button class="btn btn-arrow" type="button" (click)="anterior()">
-                <i class="bi bi-chevron-double-left"></i>
-            </button>
-        </div>
+        <button class="btn btn-arrow"
+                type="button"
+                (click)="anterior()"
+                [disabled]="posicion() === 0">
 
-        <!-- Tarjetas -->
-        <div class="col-10 col-md-8">
+            <i class="bi bi-chevron-double-left"></i>
+        </button>
 
-            <div class="row justify-content-center g-3">
+        <div class="monitores-contenedor">
 
-                @for (monitor of monitoresPaginados(); track monitor.id) {
-                    <div class="col-12 col-sm-6 col-md-4">
+            @for (monitor of monitoresVisibles(); track monitor.id) {
+                <div class="monitor-elemento">
 
-                        <app-card-monitor
-                            [monitor]="monitor"
-                            (editar)="editarMonitor($event)"
-                            (eliminar)="eliminarMonitor($event)">
-                        </app-card-monitor>
+                    <app-card-monitor
+                        [monitor]="monitor"
+                        (editar)="editarMonitor($event)"
+                        (eliminar)="eliminarMonitor($event)">
+                    </app-card-monitor>
 
-                    </div>
-                }
+                </div>
+            }
 
-                @if (monitoresPaginados().length === 0) {
-                    <p class="text-center mt-4">
-                        No se han encontrado monitores.
-                    </p>
-                }
-
-            </div>
+            @if (monitoresFiltrados().length === 0) {
+                <p class="text-center">No se han encontrado monitores.</p>
+            }
 
         </div>
 
-        <!-- Flecha derecha -->
-        <div class="col-auto">
-            <button class="btn btn-arrow" type="button" (click)="siguiente()">
-                <i class="bi bi-chevron-double-right"></i>
-            </button>
-        </div>
+        <button class="btn btn-arrow"
+                type="button"
+                (click)="siguiente()"
+                [disabled]="posicion() + 3 >= monitoresFiltrados().length">
+
+            <i class="bi bi-chevron-double-right"></i>
+        </button>
 
     </div>
 
 </div>
 
-<!-- Popup -->
 @if (mostrarPopup()) {
     <app-pop-up-nuevo-monitor
         [monitor]="monitorSeleccionado()"
