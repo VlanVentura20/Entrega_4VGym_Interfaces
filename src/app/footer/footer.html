@@ -3,8 +3,9 @@
 
         <!-- Actividades -->
         <div class="opcion d-flex align-items-center justify-content-center gap-3"
-             [class.activa]="opcionSeleccionada == 'actividades'"
-             (click)="seleccionarOpcion('actividades')">
+             routerLink="/informacion-actividades"
+             routerLinkActive="activa"
+             [routerLinkActiveOptions]="{ exact: true }">
 
             <i class="fa-regular fa-calendar-check"></i>
             <span>ACTIVIDADES</span>
@@ -12,8 +13,9 @@
 
         <!-- Monitores -->
         <div class="opcion d-flex align-items-center justify-content-center gap-3"
-             [class.activa]="opcionSeleccionada == 'monitores'"
-             (click)="seleccionarOpcion('monitores')">
+             routerLink="/informacion-monitores"
+             routerLinkActive="activa"
+             [routerLinkActiveOptions]="{ exact: true }">
 
             <i class="fa-solid fa-user"></i>
             <span>MONITORES</span>
