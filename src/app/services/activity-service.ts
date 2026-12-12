@@ -6,7 +6,7 @@ import { ActivityTypeModel } from '../models/ActivityTypeModel';
 @Injectable({
     providedIn: 'root'
 })
-export class ActivityTypeService {
+export class ActivityService {
 
     private apiUrl = 'http://localhost:3000/activity-types';
 
