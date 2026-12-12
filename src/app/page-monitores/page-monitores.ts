@@ -1,9 +1,29 @@
 import { Component } from '@angular/core';
+import { CardMonitor } from '../card-monitor/card-monitor';
 
 @Component({
-  imports: [],
+  imports: [CardMonitor],
   selector: 'app-page-monitores',
   styleUrl: './page-monitores.scss',
   templateUrl: './page-monitores.html',
 })
-export class PageMonitores {}
+export class PageMonitores {
+  siguiente() {
+  }
+  crearMonitor() {
+  }
+  anterior() {
+  }
+  editarMonitor() {
+  }
+  eliminarMonitor() {
+  }
+  monitores = [
+    {
+    },
+    {
+    },
+    {
+    },
+  ];
+}

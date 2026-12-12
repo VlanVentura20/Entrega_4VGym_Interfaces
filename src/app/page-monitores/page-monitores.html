@@ -1,1 +1,55 @@
-<p>page-monitores works!</p>
+
+<div class="container-fluid">
+
+    <!-- Barra superior -->
+    <div class="row justify-content-center align-items-center mb-5">
+
+        <div class="col-7 col-md-6">
+            <div class="input-group">
+                <span class="input-group-text">
+                    <i class="bi bi-search"></i>
+                </span>
+                <input type="text" class="form-control" placeholder="Buscar monitor...">
+            </div>
+        </div>
+
+        <div class="col-auto ms-4">
+            <button class="btn btn-add" type="button" (click)="crearMonitor()">
+                <i class="bi bi-plus-lg"></i>
+            </button>
+        </div>
+
+    </div>
+
+    <!-- Listado de monitores -->
+    <div class="row justify-content-center align-items-center">
+
+        <!-- Flecha izquierda -->
+        <div class="col-auto">
+            <button class="btn btn-arrow" type="button" (click)="anterior()">
+                <i class="bi bi-chevron-double-left"></i>
+            </button>
+        </div>
+
+        <!-- Tarjetas -->
+        <div class="col-10 col-md-8">
+            <div class="row justify-content-center g-3">
+
+                @for (monitor of monitores; track $index) {
+                    <div class="col-12 col-sm-6 col-md-4">
+                        <app-card-monitor></app-card-monitor>
+                    </div>
+                }
+
+            </div>
+        </div>
+
+        <div class="col-auto">
+            <button class="btn btn-arrow" type="button" (click)="siguiente()">
+                <i class="bi bi-chevron-double-right"></i>
+            </button>
+        </div>
+
+    </div>
+
+</div>

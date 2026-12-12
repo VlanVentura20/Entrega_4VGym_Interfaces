@@ -1,0 +1,55 @@
+@use 'variables' as *;
+
+$color-fondo: #d9d9d9;
+$color-borde: #e2bfc0;
+
+.container-fluid {
+  padding: 25px 35px;
+}
+
+// Barra de búsqueda
+.input-group {
+  border: 2px solid $color-borde;
+  border-radius: 7px;
+  overflow: hidden;
+  background-color: $color-fondo;
+
+  .input-group-text {
+    background-color: $color-fondo;
+    border: none;
+    color: $color-principal;
+    padding-left: 10px;
+  }
+
+  .form-control {
+    background-color: $color-fondo;
+    border: none;
+    box-shadow: none;
+    font-size: 14px;
+  }
+}
+
+// Botón añadir
+.btn-add {
+  color: $color-principal;
+  font-size: 65px;
+  padding: 0;
+  line-height: 1;
+  border: none;
+
+  &:hover {
+    color: darken($color-principal, 10%);
+  }
+}
+
+// Flechas de navegación
+.btn-arrow {
+  color: $color-principal;
+  font-size: 30px;
+  padding: 0;
+  border: none;
+
+  &:hover {
+    color: darken($color-principal, 15%);
+  }
+}
