@@ -1,4 +1,3 @@
-
 <div class="container-fluid">
 
     <!-- Barra superior -->
@@ -9,7 +8,12 @@
                 <span class="input-group-text">
                     <i class="bi bi-search"></i>
                 </span>
-                <input type="text" class="form-control" placeholder="Buscar monitor...">
+
+                <input
+                    type="text"
+                    class="form-control"
+                    placeholder="Buscar monitor..."
+                    (input)="buscar($event)">
             </div>
         </div>
 
@@ -33,17 +37,32 @@
 
         <!-- Tarjetas -->
         <div class="col-10 col-md-8">
+
             <div class="row justify-content-center g-3">
 
-                @for (monitor of monitores; track $index) {
+                @for (monitor of monitoresPaginados(); track monitor.id) {
                     <div class="col-12 col-sm-6 col-md-4">
-                        <app-card-monitor></app-card-monitor>
+
+                        <app-card-monitor
+                            [monitor]="monitor"
+                            (editar)="editarMonitor($event)"
+                            (eliminar)="eliminarMonitor($event)">
+                        </app-card-monitor>
+
                     </div>
                 }
 
+                @if (monitoresPaginados().length === 0) {
+                    <p class="text-center mt-4">
+                        No se han encontrado monitores.
+                    </p>
+                }
+
             </div>
+
         </div>
 
+        <!-- Flecha derecha -->
         <div class="col-auto">
             <button class="btn btn-arrow" type="button" (click)="siguiente()">
                 <i class="bi bi-chevron-double-right"></i>
@@ -53,3 +72,12 @@
     </div>
 
 </div>
+
+<!-- Popup -->
+@if (mostrarPopup()) {
+    <app-pop-up-nuevo-monitor
+        [monitor]="monitorSeleccionado()"
+        (cerrar)="cerrarPopup()"
+        (guardado)="monitorGuardado()">
+    </app-pop-up-nuevo-monitor>
+}

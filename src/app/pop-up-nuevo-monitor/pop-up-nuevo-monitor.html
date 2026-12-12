@@ -1,52 +1,75 @@
+<div class="modal-fondo">
 
-<div class="monitor-popup">
+    <div class="monitor-popup">
 
-    <!-- Icono de usuario -->
-    <div class="user-image">
-        <i class="bi bi-person-fill"></i>
-        <button type="button" class="btn-add-image">
-            <i class="bi bi-plus-lg"></i>
-        </button>
+        <!-- Icono de usuario -->
+        <div class="user-image">
+
+            @if (foto()) {
+                <img [src]="foto()" alt="Fotografía del monitor">
+            } @else {
+                <i class="bi bi-person-fill"></i>
+            }
+
+        </div>
+
+        <!-- Formulario -->
+        <form>
+
+            <div class="form-fields">
+
+                <input
+                    type="text"
+                    class="form-control"
+                    placeholder="Nombre"
+                    name="nombre"
+                    [value]="nombre()"
+                    (input)="nombre.set($any($event.target).value)">
+
+                <input
+                    type="email"
+                    class="form-control"
+                    placeholder="Email"
+                    name="email"
+                    [value]="email()"
+                    (input)="email.set($any($event.target).value)">
+
+                <input
+                    type="tel"
+                    class="form-control"
+                    placeholder="Telefono"
+                    name="telefono"
+                    [value]="telefono()"
+                    (input)="telefono.set($any($event.target).value)">
+
+                <input
+                    type="text"
+                    class="form-control"
+                    placeholder="URL de la fotografía"
+                    name="foto"
+                    [value]="foto()"
+                    (input)="foto.set($any($event.target).value)">
+
+            </div>
+
+            @if (error()) {
+                <p class="text-danger text-center mt-3">{{ error() }}</p>
+            }
+
+            <div class="d-flex justify-content-center gap-4 mt-4">
+
+                <button type="button" class="btn btn-aceptar" (click)="aceptar()">
+                    ACEPTAR
+                </button>
+
+                <button type="button" class="btn btn-cancelar" (click)="cerrar.emit()">
+                    CANCELAR
+                </button>
+
+            </div>
+
+        </form>
+
     </div>
-
-    <!-- Formulario -->
-    <form>
-
-        <div class="form-fields">
-
-            <input
-                type="text"
-                class="form-control"
-                placeholder="Nombre"
-                name="nombre">
-
-            <input
-                type="email"
-                class="form-control"
-                placeholder="Email"
-                name="email">
-
-            <input
-                type="tel"
-                class="form-control"
-                placeholder="Telefono"
-                name="telefono">
-
-        </div>
-
-        <!-- Botones -->
-        <div class="d-flex justify-content-center gap-4 mt-4">
-
-            <button type="submit" class="btn btn-aceptar">
-                ACEPTAR
-            </button>
-
-            <button type="button" class="btn btn-cancelar">
-                CANCELAR
-            </button>
-
-        </div>
-
-    </form>
 
 </div>

@@ -1,4 +1,3 @@
-
 <div class="monitor-card">
 
     <!-- Acciones -->
@@ -16,14 +15,18 @@
 
     <!-- Imagen -->
     <div class="monitor-image">
-        <i class="bi bi-person-fill"></i>
+        @if (monitor().photo) {
+            <img [src]="monitor().photo" [alt]="monitor().name">
+        } @else {
+            <i class="bi bi-person-fill"></i>
+        }
     </div>
 
     <!-- Información -->
     <div class="monitor-info">
-        <p class="monitor-name">{{ monitor.nombre }}</p>
-        <p class="monitor-email">{{ monitor.email }}</p>
-        <p class="monitor-phone">{{ monitor.telefono }}</p>
+        <p class="monitor-name">{{ monitor().name }}</p>
+        <p class="monitor-email">{{ monitor().email }}</p>
+        <p class="monitor-phone">{{ monitor().phone }}</p>
     </div>
 
 </div>

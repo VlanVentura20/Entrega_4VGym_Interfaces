@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, input, output } from '@angular/core';
+import { MonitorModel } from '../models/MonitorsModel';
 
 @Component({
   imports: [],
@@ -7,9 +8,17 @@ import { Component } from '@angular/core';
   templateUrl: './card-monitor.html',
 })
 export class CardMonitor {
-monitor: any;
-editarMonitor() {
-}
-eliminarMonitor() {
-}
+
+  monitor = input.required<MonitorModel>();
+
+  editar = output<MonitorModel>();
+  eliminar = output<number>();
+
+  editarMonitor(): void {
+    this.editar.emit(this.monitor());
+  }
+
+  eliminarMonitor(): void {
+    this.eliminar.emit(this.monitor().id);
+  }
 }
