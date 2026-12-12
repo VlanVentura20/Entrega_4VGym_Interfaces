@@ -6,4 +6,10 @@ import { Component } from '@angular/core';
   styleUrl: './card-monitor.scss',
   templateUrl: './card-monitor.html',
 })
-export class CardMonitor {}
+export class CardMonitor {
+monitor: any;
+editarMonitor() {
+}
+eliminarMonitor() {
+}
+}

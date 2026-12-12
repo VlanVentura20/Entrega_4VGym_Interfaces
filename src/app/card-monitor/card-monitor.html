@@ -1,1 +1,29 @@
-<p>card-monitor works!</p>
+
+<div class="monitor-card">
+
+    <!-- Acciones -->
+    <div class="d-flex justify-content-between align-items-center">
+
+        <button class="btn btn-icon" type="button" (click)="eliminarMonitor()">
+            <i class="bi bi-trash-fill"></i>
+        </button>
+
+        <button class="btn btn-icon" type="button" (click)="editarMonitor()">
+            <i class="bi bi-pencil-fill"></i>
+        </button>
+
+    </div>
+
+    <!-- Imagen -->
+    <div class="monitor-image">
+        <i class="bi bi-person-fill"></i>
+    </div>
+
+    <!-- Información -->
+    <div class="monitor-info">
+        <p class="monitor-name">{{ monitor.nombre }}</p>
+        <p class="monitor-email">{{ monitor.email }}</p>
+        <p class="monitor-phone">{{ monitor.telefono }}</p>
+    </div>
+
+</div>

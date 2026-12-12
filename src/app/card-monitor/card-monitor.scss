@@ -1,0 +1,58 @@
+
+$color-principal: #d35e62;
+$color-fondo: #d9d9d9;
+
+.monitor-card {
+  background-color: $color-fondo;
+  min-height: 140px;
+  padding: 8px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+// Iconos de editar y eliminar
+.btn-icon {
+  color: $color-principal;
+  font-size: 14px;
+  padding: 0;
+  border: none;
+  background: transparent;
+
+  &:hover {
+    color: darken($color-principal, 15%);
+  }
+}
+
+// Imagen del monitor
+.monitor-image {
+  color: $color-principal;
+  font-size: 55px;
+  line-height: 1;
+  margin-top: -5px;
+}
+
+// Información
+.monitor-info {
+  p {
+    margin: 0;
+    font-size: 10px;
+    color: #222;
+  }
+
+  .monitor-name {
+    font-weight: 500;
+    margin-bottom: 8px;
+  }
+
+  .monitor-email {
+    text-decoration: underline;
+    margin-bottom: 7px;
+    overflow-wrap: anywhere;
+  }
+
+  .monitor-phone {
+    margin-bottom: 8px;
+  }
+}
