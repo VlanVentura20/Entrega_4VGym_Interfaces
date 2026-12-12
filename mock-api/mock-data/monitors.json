@@ -1,0 +1,23 @@
+[
+    {
+        "id": 1,
+        "name": "Miguel Goyena",
+        "email": "miguel_goyena@cuatrovientos.org",
+        "phone": "654767676",
+        "photo": "https://foto.com/miguel.goyena"
+    },
+    {
+        "id": 2,
+        "name": "Ana García",
+        "email": "ana@cuatrovientos.org",
+        "phone": "654123456",
+        "photo": "https://foto.com/ana.garcia"
+    },
+    {
+        "id": 3,
+        "name": "Carlos López",
+        "email": "carlos@cuatrovientos.org",
+        "phone": "654987654",
+        "photo": "https://foto.com/carlos.lopez"
+    }
+]
