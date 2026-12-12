@@ -4,7 +4,8 @@
         <!-- Calendario -->
         <div class="col-md-2">
             <mat-card class="calendario">
-                <mat-calendar [(selected)]="fechaSeleccionada"></mat-calendar>
+                <mat-calendar [selected]="fechaSeleccionada()" (selectedChange)="seleccionarFecha($event)">
+                </mat-calendar>
             </mat-card>
         </div>
 
@@ -40,7 +41,9 @@
                     </div>
 
                     <div class="flex-grow-1">
-                        <app-card-actividad></app-card-actividad>
+                        <app-card-actividad [actividad]="getActividad('10:00')" (borrar)="borrarActividad($event)"
+                            (editar)="editarActividad($event)" (nuevo)="nuevaActividad()">
+                        </app-card-actividad>
                     </div>
                 </div>
 
@@ -51,7 +54,9 @@
                     </div>
 
                     <div class="flex-grow-1">
-                        <app-card-actividad></app-card-actividad>
+                        <app-card-actividad [actividad]="getActividad('13:30')" (borrar)="borrarActividad($event)"
+                            (editar)="editarActividad($event)" (nuevo)="nuevaActividad()">
+                        </app-card-actividad>
                     </div>
                 </div>
 
@@ -62,7 +67,9 @@
                     </div>
 
                     <div class="flex-grow-1">
-                        <app-card-actividad></app-card-actividad>
+                        <app-card-actividad [actividad]="getActividad('17:30')" (borrar)="borrarActividad($event)"
+                            (editar)="editarActividad($event)" (nuevo)="nuevaActividad()">
+                        </app-card-actividad>
                     </div>
                 </div>
 
@@ -71,3 +78,7 @@
         </div>
     </div>
 </div>
+
+@if (mostrarPopup()) {
+    <app-pop-up-nueva-actividad></app-pop-up-nueva-actividad>
+}
