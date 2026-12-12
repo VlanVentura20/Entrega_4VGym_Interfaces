@@ -1,59 +1,68 @@
-# 4VGym
+# 4V GYM
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.2.1.
+## 1. Descripción
 
-## Development server
+4V GYM es una aplicación web desarrollada con Angular para la gestión de actividades deportivas y monitores de un gimnasio. Permite consultar actividades, visualizar monitores y gestionar la información mediante una API REST.
 
-To start a local development server, run:
+## 2. Entorno de desarrollo
+
+Tecnologías utilizadas:
+
+- Angular y TypeScript.
+- HTML5 y SCSS.
+- Bootstrap, Bootstrap Icons y Font awesome.
+- Node.js y Express para la API REST.
+- JSON para almacenar los datos simulados.
+
+Herramientas: Visual Studio Code, Angular CLI, npm, Git y GitHub.
+
+## 3. Instalación y ejecución
+
+Clonar el repositorio:
+
+```bash
+git clone https://github.com/VlanVentura20/Entrega_4VGym_Interfaces.git
+```
+
+Instalar las dependencias:
+
+```bash
+npm install
+```
+
+Iniciar Angular:
 
 ```bash
 ng serve
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Acceder desde el navegador a `http://localhost:4200`.
 
-## Code scaffolding
+También es necesario iniciar el servidor Express de la API para que funcionen las peticiones HTTP.
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## 4. Estructura del proyecto
 
-```bash
-ng generate component component-name
-```
+- **models:** Clases que representan actividades, monitores y tipos de actividad.
+- **services:** Servicios encargados de las peticiones HTTP.
+- **header:** Cabecera de la aplicación.
+- **footer:** Pie de página con la navegación.
+- **page-actividades:** Página de gestión de actividades.
+- **page-monitores:** Página de gestión de monitores.
+- **card-activity:** Tarjetas de actividades.
+- **card-monitor:** Tarjetas de monitores.
+- **pop-up-nueva-actividad:** Ventana para crear actividades.
+- **pop-up-nuevo-monitor:** Ventana para crear monitores.
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## 5. Continuación del desarrollo
 
-```bash
-ng generate --help
-```
+Para continuar trabajando:
 
-## Building
+1. Clonar el repositorio e instalar las dependencias.
+2. Iniciar el servidor de la API.
+3. Ejecutar Angular con `ng serve`.
+4. Mantener actualizados los modelos y servicios cuando se modifique la API.
+5. Seguir la estructura de componentes y mantener los estilos en sus respectivos archivos SCSS.
 
-To build the project run:
+## 6. Repositorio
 
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+GitHub: https://github.com/VlanVentura20/Entrega_4VGym_Interfaces
