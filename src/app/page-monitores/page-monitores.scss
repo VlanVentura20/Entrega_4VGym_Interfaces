@@ -35,7 +35,7 @@
   border: none;
 
   &:hover {
-    color: darken($color-principal, 10%);
+    color: color.adjust($color-principal, $lightness: -10%);
   }
 }
 
@@ -47,6 +47,6 @@
   border: none;
 
   &:hover {
-    color: darken($color-principal, 15%);
+    color: color.adjust($color-principal, $lightness: -15%);
   }
 }

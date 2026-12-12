@@ -19,7 +19,7 @@
   background: transparent;
 
   &:hover {
-    color: darken($color-principal, 15%);
+    color: color.adjust($color-principal, $lightness: -15%);
   }
 }
 
