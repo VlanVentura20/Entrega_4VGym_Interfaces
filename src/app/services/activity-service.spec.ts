@@ -1,12 +1,12 @@
 import { TestBed } from '@angular/core/testing';
-import { ActivityService } from './activity-service';
+import { ActivityTypeService } from './activity-service';
 
-describe('ActivityService', () => {
-  let service: ActivityService;
+describe('ActivityTypeService', () => {
+  let service: ActivityTypeService;
 
   beforeEach(() => {
     TestBed.configureTestingModule({});
-    service = TestBed.inject(ActivityService);
+    service = TestBed.inject(ActivityTypeService);
   });
 
   it('should be created', () => {
