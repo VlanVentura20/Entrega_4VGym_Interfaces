@@ -2,7 +2,9 @@ import { Component, OnInit, signal, computed } from '@angular/core';
 import { CardMonitor } from '../card-monitor/card-monitor';
 import { PopUpNuevoMonitor } from '../pop-up-nuevo-monitor/pop-up-nuevo-monitor';
 import { MonitorService } from '../services/monitor-service';
+import { ActivityService } from '../services/activity-service';
 import { MonitorModel } from '../models/MonitorsModel';
+import { ActivityModel } from '../models/ActivityModel';
 
 @Component({
   imports: [CardMonitor, PopUpNuevoMonitor],
@@ -19,6 +21,8 @@ export class PageMonitores implements OnInit {
   mostrarPopup = signal(false);
   monitorSeleccionado = signal<MonitorModel | null>(null);
 
+  error = signal('');
+
   monitoresFiltrados = computed(() => {
     const texto = this.busqueda().toLowerCase().trim();
 
@@ -34,7 +38,10 @@ export class PageMonitores implements OnInit {
     );
   });
 
-  constructor(private monitorService: MonitorService) { }
+  constructor(
+    private monitorService: MonitorService,
+    private activityService: ActivityService
+  ) { }
 
   ngOnInit(): void {
     this.cargarMonitores();
@@ -54,6 +61,7 @@ export class PageMonitores implements OnInit {
 
     this.busqueda.set(texto);
     this.posicion.set(0);
+    this.error.set('');
   }
 
   anterior(): void {
@@ -79,15 +87,37 @@ export class PageMonitores implements OnInit {
   }
 
   eliminarMonitor(id: number): void {
-    this.monitorService.deleteMonitor(id).subscribe({
-      next: () => {
-        this.monitores.update(monitores =>
-          monitores.filter(monitor => monitor.id !== id)
-        );
+    this.error.set('');
 
-        if (this.posicion() > 0 && this.posicion() >= this.monitoresFiltrados().length) {
-          this.posicion.update(posicion => posicion - 1);
+    this.activityService.getActivities().subscribe({
+      next: (actividades: ActivityModel[]) => {
+
+        const tieneActividades = actividades.some(actividad => {
+          return actividad.monitors.some(monitor => monitor.id === id);
+        });
+
+        if (tieneActividades) {
+          this.error.set('No se puede eliminar este monitor porque tiene actividades asignadas.');
+          return;
         }
+
+        this.monitorService.deleteMonitor(id).subscribe({
+          next: () => {
+            this.monitores.update(monitores =>
+              monitores.filter(monitor => monitor.id !== id)
+            );
+
+            if (this.posicion() > 0 && this.posicion() >= this.monitoresFiltrados().length) {
+              this.posicion.update(posicion => posicion - 1);
+            }
+          },
+          error: () => {
+            this.error.set('No se ha podido eliminar el monitor.');
+          }
+        });
+      },
+      error: () => {
+        this.error.set('No se han podido comprobar las actividades del monitor.');
       }
     });
   }
