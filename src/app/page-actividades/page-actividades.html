@@ -42,7 +42,7 @@
 
                     <div class="flex-grow-1">
                         <app-card-actividad [actividad]="getActividad('10:00')" (borrar)="borrarActividad($event)"
-                            (editar)="editarActividad($event)" (nuevo)="nuevaActividad()">
+                            (editar)="editarActividad($event)" (nuevo)="nuevaActividad('10:00')">
                         </app-card-actividad>
                     </div>
                 </div>
@@ -55,7 +55,7 @@
 
                     <div class="flex-grow-1">
                         <app-card-actividad [actividad]="getActividad('13:30')" (borrar)="borrarActividad($event)"
-                            (editar)="editarActividad($event)" (nuevo)="nuevaActividad()">
+                            (editar)="editarActividad($event)" (nuevo)="nuevaActividad('13:30')">
                         </app-card-actividad>
                     </div>
                 </div>
@@ -68,7 +68,7 @@
 
                     <div class="flex-grow-1">
                         <app-card-actividad [actividad]="getActividad('17:30')" (borrar)="borrarActividad($event)"
-                            (editar)="editarActividad($event)" (nuevo)="nuevaActividad()">
+                            (editar)="editarActividad($event)" (nuevo)="nuevaActividad('17:30')">
                         </app-card-actividad>
                     </div>
                 </div>
@@ -80,5 +80,7 @@
 </div>
 
 @if (mostrarPopup()) {
-    <app-pop-up-nueva-actividad></app-pop-up-nueva-actividad>
+<app-pop-up-nueva-actividad [fecha]="fechaSeleccionada()!" [horaInicio]="horaSeleccionada()"
+    [actividad]="actividadSeleccionada()" (cerrar)="cerrarPopup()" (creado)="actividadCreada()">
+</app-pop-up-nueva-actividad>
 }

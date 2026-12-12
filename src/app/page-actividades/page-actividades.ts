@@ -17,6 +17,11 @@ export class PageActividades implements OnInit {
     fechaSeleccionada = signal<Date | null>(new Date());
     actividades = signal<ActivityModel[]>([]);
 
+    horaSeleccionada = signal<string>('10:00');
+
+    mostrarPopup = signal(false);
+    actividadSeleccionada = signal<ActivityModel | null>(null);
+
     constructor(private activityService: ActivityService) { }
 
     ngOnInit(): void {
@@ -79,9 +84,6 @@ export class PageActividades implements OnInit {
         return null;
     }
 
-    mostrarPopup = signal(false);
-    actividadSeleccionada = signal<ActivityModel | null>(null);
-
     borrarActividad(id: number): void {
         this.activityService.deleteActivity(id).subscribe(() => {
             this.actividades.update(actividades =>
@@ -92,10 +94,24 @@ export class PageActividades implements OnInit {
 
     editarActividad(actividad: ActivityModel): void {
         this.actividadSeleccionada.set(actividad);
+
+        const fecha = new Date(actividad.date_start);
+
+        const horas = String(fecha.getHours()).padStart(2, '0');
+        const minutos = String(fecha.getMinutes()).padStart(2, '0');
+
+        this.horaSeleccionada.set(`${horas}:${minutos}`);
+
         this.mostrarPopup.set(true);
     }
 
-    nuevaActividad(): void {
+    nuevaActividad(hora: string): void {
+        this.horaSeleccionada.set(hora);
+
+        if (!this.fechaSeleccionada()) {
+            this.fechaSeleccionada.set(new Date());
+        }
+
         this.actividadSeleccionada.set(null);
         this.mostrarPopup.set(true);
     }
@@ -103,5 +119,10 @@ export class PageActividades implements OnInit {
     cerrarPopup(): void {
         this.mostrarPopup.set(false);
         this.actividadSeleccionada.set(null);
+    }
+
+    actividadCreada(): void {
+        this.cerrarPopup();
+        this.cargarActividades();
     }
 }

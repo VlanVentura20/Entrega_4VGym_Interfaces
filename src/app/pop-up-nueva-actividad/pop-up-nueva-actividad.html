@@ -1,54 +1,64 @@
+<div class="modal-fondo">
 
-<div class="modal fade" id="actividadModal" tabindex="-1" aria-labelledby="actividadModalLabel" aria-hidden="true">
-  <div class="modal-dialog modal-dialog-centered">
-    <div class="modal-content">
+  <div class="modal-contenido">
 
-      <div class="modal-body">
+    <form>
 
-        <form>
+      <div class="mb-4">
+        <select class="form-select" [value]="tipoActividadSeleccionado() ?? ''"
+          (change)="seleccionarTipoActividad($event)">
 
-          <div class="mb-4">
-            <select class="form-select" name="tipoActividad">
-              <option value="" selected disabled>Tipo Actividad</option>
-              <option value="1">BodyPump</option>
-              <option value="2">Spinning</option>
-              <option value="3">Pilates</option>
-            </select>
-          </div>
+          <option value="" disabled>Tipo Actividad</option>
 
-          <div class="mb-4">
-            <select class="form-select" name="monitor1">
-              <option value="" selected disabled>Monitor 1</option>
-              <option value="1">Monitor 1</option>
-              <option value="2">Monitor 2</option>
-            </select>
-          </div>
+          @for (tipo of tiposActividad(); track tipo.id) {
+          <option [value]="tipo.id">
+            {{ tipo.name }}
+          </option>
+          }
 
-          <div class="mb-4">
-            <select class="form-select" name="monitorN">
-              <option value="" selected disabled>Monitor N</option>
-              <option value="1">Monitor 1</option>
-              <option value="2">Monitor 2</option>
-            </select>
-          </div>
+        </select>
+      </div>
 
-          <div class="d-flex justify-content-center gap-4 mt-5">
+      @for (seleccion of monitoresSeleccionados(); track $index) {
 
-            <button type="submit" class="btn btn-danger">
-              ACEPTAR
-            </button>
+      <div class="mb-4">
 
-            <button type="button" class="btn btn-danger"
-                    data-bs-dismiss="modal">
-              CANCELAR
-            </button>
+        <select class="form-select" [value]="monitoresSeleccionados()[$index] ?? ''"
+          (change)="seleccionarMonitor($event, $index)">
 
-          </div>
+          <option value="" disabled>Selecciona un monitor</option>
 
-        </form>
+          @for (monitor of monitores(); track monitor.id) {
+          <option [value]="monitor.id"
+            [disabled]="monitoresSeleccionados().includes(monitor.id) && monitoresSeleccionados()[$index] !== monitor.id">
+            {{ monitor.name }}
+          </option>
+          }
+
+        </select>
 
       </div>
 
-    </div>
+      }
+
+      @if (error()) {
+      <p class="text-danger text-center">{{ error() }}</p>
+      }
+
+      <div class="d-flex justify-content-center gap-4 mt-5">
+
+        <button type="button" class="btn btn-danger" (click)="aceptar()">
+          ACEPTAR
+        </button>
+
+        <button type="button" class="btn btn-danger" (click)="cerrar.emit()">
+          CANCELAR
+        </button>
+
+      </div>
+
+    </form>
+
   </div>
+
 </div>
