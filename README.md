@@ -36,6 +36,12 @@ Iniciar Angular:
 ng serve
 ```
 
+Iniciar API Express:
+
+```bash
+node mock-api/server.js
+```
+
 Acceder desde el navegador a `http://localhost:4200`.
 
 También es necesario iniciar el servidor Express de la API para que funcionen las peticiones HTTP.
