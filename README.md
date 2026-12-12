@@ -44,8 +44,6 @@ node mock-api/server.js
 
 Acceder desde el navegador a `http://localhost:4200`.
 
-También es necesario iniciar el servidor Express de la API para que funcionen las peticiones HTTP.
-
 ## 4. Estructura del proyecto
 
 - **models:** Clases que representan actividades, monitores y tipos de actividad.
