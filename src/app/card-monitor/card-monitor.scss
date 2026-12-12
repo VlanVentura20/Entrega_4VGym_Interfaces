@@ -1,6 +1,4 @@
-
-$color-principal: #d35e62;
-$color-fondo: #d9d9d9;
+@use 'variables' as *;
 
 .monitor-card {
   background-color: $color-fondo;
