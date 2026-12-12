@@ -1,4 +1,5 @@
 @use 'variables' as *;
+@use 'sass:color';
 
 .monitor-card {
   background-color: $color-fondo;
